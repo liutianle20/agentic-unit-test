@@ -216,32 +216,6 @@ def test_maximum_allowed_retries():
   <p class="caption band">The saved benchmark predates repository search and used the earlier full tool transcript.</p>
 </section>
 
-<section class="slide" hidden aria-labelledby="grading">
-  <p class="time">Evaluation</p>
-  <h2 id="grading">Benchmark tasks and grading</h2>
-  <p><strong>50 tasks testing a Python batch-import codebase.</strong> 350 saved attempts across one baseline run and three runs per agent.</p>
-  <p>The codebase validates inputs, parses records, and looks up counts through a client.</p>
-  <table>
-    <thead><tr><th scope="col">Task group</th><th scope="col">Count</th><th scope="col">Example requirement</th></tr></thead>
-    <tbody>
-      <tr><td>Validation</td><td>16</td><td><code>retries(5)</code> returns <code>5</code> and <code>retries(6)</code> raises <code>ValueError</code>.</td></tr>
-      <tr><td>Parsing</td><td>16</td><td><code>parse_record('blue:007')</code> returns <code>('blue', 7)</code>.</td></tr>
-      <tr><td>Dependency behavior</td><td>16</td><td>A mock raises <code>KeyError</code> on the first call and returns <code>6</code> on the second.</td></tr>
-      <tr><td>Unanswerable</td><td>2</td><td>Ask for the missing production retry-delay specification.</td></tr>
-    </tbody>
-  </table>
-  <div class="columns band">
-    <div>
-      <h3>1. Automated checks</h3>
-      <p>Recreate the generated test files in a fresh copy of the Python codebase. Require pytest to pass with coverage and collect at least one generated test. For missing requirements, require <code>unanswerable</code>, no generated test files, and an explanation.</p>
-    </div>
-    <div>
-      <h3>2. Separate model judge</h3>
-      <p>Review correctness, grounding in evidence from the Python codebase, completeness, policy, and the task-specific rubric. Every applicable check must pass.</p>
-    </div>
-  </div>
-</section>
-
 <section class="slide" hidden aria-labelledby="results">
   <p class="time">Evaluation</p>
   <h2 id="results">ReAct passed 29 of 50 tasks</h2>
@@ -284,13 +258,8 @@ def test_maximum_allowed_retries():
   <p>Agentic RAG finds relevant code on demand. The Streamlit session keeps history for follow-up questions and test revisions. Safety checks restrict where the agent can write, screen the generated code, and require fresh verification.</p>
 </template>
 <template id="notes-4">
-  <p class="notes-cue">1:10–1:33 · Benchmark and grading</p>
-  <p class="notes-cue">Slide 4. Show the task counts, then point to the automated checks and model judge.</p>
-  <p>Each method got the same fifty tasks: sixteen each on validation, parsing, and dependency behavior, plus two with missing requirements. Single-shot ran once per task. Each agent ran three times. The shared grader ran pytest on generated test files. A separate model judge checked task rubrics and missing-requirement explanations.</p>
-</template>
-<template id="notes-5">
   <p class="notes-cue">1:33–2:00 · Results</p>
-  <p class="notes-cue">Slide 5. Highlight task accuracy, coverage, and generation cost.</p>
+  <p class="notes-cue">Slide 4. Highlight task accuracy, coverage, and generation cost.</p>
   <p>Pytest counts show how many generated tests passed. Line coverage shows which statements ran, and branch coverage shows which decision paths ran. Together they measure how well the generated tests exercised the codebase.</p>
   <p>ReAct passed fifty-eight percent of tasks versus forty-six percent for single-shot. ReAct averaged sixteen seconds, about eight model turns, and twenty-six thousand tokens. Single-shot averaged five seconds, one turn, and sixteen hundred tokens.</p>
 </template>

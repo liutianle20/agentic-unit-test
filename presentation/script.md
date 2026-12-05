@@ -6,7 +6,7 @@ Read the blockquotes aloud. Use the stage directions to cue the slides and the p
 
 *Slide 1. Show the prompt and the example Python test file.*
 
-> Our Python batch-import codebase validates inputs, parses records, and looks up counts. A developer asks, “Test the maximum allowed retries.” They'd normally find the validator, confirm the limit, write the test, and run pytest. Give the agent the codebase and that request. It returns a test file and verification results, automating the whole workflow. The agent can also answer follow-up questions and revise the tests.
+> Imagine a Python codebase with a batch import functionality that validates inputs, parses records, and looks up counts. A developer asks, “Test the maximum allowed retries.” They'd normally find the validator, confirm the limit, write the test, and run pytest. Give our agent the codebase and that request. It returns a test file and verification results, automating the whole workflow. The agent can also answer follow-up questions and revise the tests.
 
 ## 0:25–0:52 · Generation workflows
 
