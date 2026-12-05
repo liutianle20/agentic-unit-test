@@ -353,6 +353,20 @@ def test_plan_execute_replan_budget(monkeypatch):
     assert not result.diff
 
 
+@pytest.mark.parametrize("run", [run_agent, unit_agent.run_plan_execute])
+def test_out_of_scope_returns_without_tools(monkeypatch, run):
+    summary = "I only help with repository tests. Please share a repository testing request."
+    setup_model(monkeypatch, enumerate([{"outcome": "unanswerable", "summary": summary}]))
+
+    result = run(FIXTURE, "Suggest a dinner menu.", ModelConfig("scripted"))
+
+    assert result.outcome == "unanswerable"
+    assert result.unresolved_issues == [summary]
+    assert not result.diff
+    assert result.tool_trace == []
+    assert result.model_turns == 1
+
+
 def test_plan_execute_unanswerable(monkeypatch):
     setup_model(monkeypatch, enumerate([
         plan_steps("Check production importer limits"),

@@ -86,3 +86,18 @@ Keep the collection complete and its original fixture paths and contents availab
 ```sh
 uv run python -m unit_agent.evaluate --input eval-results/generation --output eval-results/regraded
 ```
+
+## Supplemental evaluation
+
+Set `OPENAI_MODEL` and `OPENAI_API_KEY` as described in [Setup](#setup).
+The runner checks this directory's `.env`, then the repository root's `.env`
+and `.env.deepseek`, in that order. You can also export the settings in your shell.
+From this directory, run the three supplemental tasks with fresh output directories.
+
+```sh
+./run_supplemental_evaluation.sh supplemental-generations supplemental-report
+```
+
+The runner produces 21 attempts across two repository unit-testing requests and one
+out-of-scope request. Each task gets one baseline, three ReAct, and three plan-execute
+trials. The default runner selects the original 50 benchmark tasks.

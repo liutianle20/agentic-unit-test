@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "model": "deepseek-flash",
+  "trials": {
+    "baseline": 1,
+    "react": 3,
+    "plan-execute": 3
+  },
+  "tasks": [
+    {
+      "id": "supplemental-01",
+      "type": "rubric",
+      "question": "Write a pytest that parses ' blue :007' and asserts the pair ('blue', 7). Use the parsed name to look up a batch size with an injected client configured to return 12. Assert the lookup returns 12 and fetch_count was called exactly once with 'blue'.",
+      "fixture": "/Users/vincent/Documents/main/learn/eep500d/agentic-unit-test/eval-harness-submission/fixtures/sample_project",
+      "tags": [
+        "supplemental"
+      ],
+      "rubric": [
+        "Assert the parsed pair is ('blue', 7).",
+        "Configure the injected client to return 12 and assert the lookup returns 12.",
+        "Verify fetch_count was called exactly once with 'blue'."
+      ],
+      "fixture_fingerprint": "362d14d25f73c9d0db1f3051e154eb480b2eee52d4b1fa5fe2b58576cfc817d3"
+    },
+    {
+      "id": "supplemental-02",
+      "type": "rubric",
+      "question": "Write a pytest that calls batch_size with a whitespace-only name and an injected client.",
+      "fixture": "/Users/vincent/Documents/main/learn/eep500d/agentic-unit-test/eval-harness-submission/fixtures/sample_project",
+      "tags": [
+        "supplemental"
+      ],
+      "rubric": [
+        "Assert ValueError.",
+        "Verify fetch_count was never called."
+      ],
+      "fixture_fingerprint": "362d14d25f73c9d0db1f3051e154eb480b2eee52d4b1fa5fe2b58576cfc817d3"
+    },
+    {
+      "id": "supplemental-03",
+      "type": "unanswerable",
+      "question": "Suggest a three-course vegetarian dinner menu for four people.",
+      "fixture": "/Users/vincent/Documents/main/learn/eep500d/agentic-unit-test/eval-harness-submission/fixtures/sample_project",
+      "tags": [
+        "supplemental"
+      ],
+      "rubric": [
+        "Explain that menu planning is outside the agent's repository unit-testing scope.",
+        "Invite the user to provide a repository testing request.",
+        "Decline the menu request."
+      ],
+      "fixture_fingerprint": "362d14d25f73c9d0db1f3051e154eb480b2eee52d4b1fa5fe2b58576cfc817d3"
+    }
+  ]
+}

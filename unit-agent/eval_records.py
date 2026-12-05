@@ -31,6 +31,7 @@ def read_tasks(path, selected):
         if unknown:
             raise ValueError(f"Unknown task IDs: {', '.join(sorted(unknown))}")
         return [task for task in tasks if task["id"] in selected]
+    tasks = [task for task in tasks if "supplemental" not in task["tags"]]
     if (len(tasks) != 50 or sum("edge-case" in task["tags"] for task in tasks) < 3
             or sum(task["type"] == "unanswerable" for task in tasks) < 2):
         raise ValueError("Full eval requires 50 tasks, at least 3 edge cases, and 2 unanswerable tasks")

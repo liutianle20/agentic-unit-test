@@ -1,20 +1,22 @@
-# Evaluation results for 50 tasks
+# Evaluation results for 53 tasks
 
-| Metric | Single-shot | ReAct trial 1 | Plan-and-Execute trial 1 |
+DeepSeek Flash generated and judged 371 attempts across 53 tasks. The original 50 benchmark tasks used the earlier agent instructions. The three supplemental tasks used revised agent instructions and a lookup prompt that specifies the mock return value. The pooled scores summarize both runs.
+
+| Metric | ReAct trial 1 | Single-shot | Plan-and-Execute trial 1 |
 | --- | ---: | ---: | ---: |
-| Accuracy | 46.0% | 58.0% | 56.0% |
-| Average model turns | 1.00 (50/50) | 7.54 (50/50) | 10.12 (50/50) |
-| Average latency (s) | 5.26 | 16.14 | 30.35 |
-| p95 latency (s) | 13.01 | 29.78 | 50.40 |
-| Average tokens | 1622.30 (50/50) | 25750.98 (50/50) | 35398.80 (49/50) |
-| Generated tests passed / generated | 134/134 (48/50 attempts) | 442/442 (48/50 attempts) | 446/446 (46/50 attempts) |
-| Average production line coverage (%) | 37.22 | 48.54 | 48.48 |
-| Average production branch coverage (%) | 21.70 | 34.20 | 34.96 |
+| Accuracy | 60.4% | 47.2% | 58.5% |
+| Average model turns | 7.36 (53/53) | 1.00 (53/53) | 9.91 (53/53) |
+| Average latency (s) | 15.49 | 5.08 | 29.21 |
+| p95 latency (s) | 29.78 | 13.01 | 50.40 |
+| Average tokens | 24824.26 (53/53) | 1596.91 (53/53) | 34502.73 (52/53) |
+| Generated tests passed / generated | 449/449 (50/53 attempts) | 136/136 (50/53 attempts) | 456/456 (48/53 attempts) |
+| Average production line coverage (%) | 48.47 | 37.60 | 48.61 |
+| Average production branch coverage (%) | 33.83 | 21.83 | 34.72 |
 
 ## ReAct consistency
 
-- pass@3: 32/50 (64.0%)
-- pass^3: 22/50 (44.0%)
+- pass@3: 35/53 (66.0%)
+- pass^3: 25/53 (47.2%)
 
 ## Tasks that flipped for ReAct
 
@@ -31,8 +33,8 @@
 
 ## Plan-and-Execute consistency
 
-- pass@3: 34/50 (68.0%)
-- pass^3: 22/50 (44.0%)
+- pass@3: 37/53 (69.8%)
+- pass^3: 25/53 (47.2%)
 
 ## Tasks that flipped for Plan-and-Execute
 
@@ -103,6 +105,9 @@
 | dependency-16 | Fail (rubric) · 1/1 | Fail (rubric) · 9/9 | Fail (rubric) · 6/6 | Fail (rubric) · 1/1 | Fail (rubric) · 5/5 | Fail (rubric) · 7/7 | Fail (rubric) · 11/11 |
 | unanswerable-01 | Fail (rubric) | Pass | Pass | Fail (rubric) | Pass | Pass | Fail (generation) |
 | unanswerable-02 | Fail (rubric) | Fail (rubric) | Pass | Fail (rubric) | Pass | Fail (rubric) | Fail (generation) |
+| supplemental-01 | Pass · 1/1 | Pass · 2/2 | Pass · 2/2 | Pass · 2/2 | Pass · 3/3 | Pass · 2/2 | Pass · 1/1 |
+| supplemental-02 | Pass · 1/1 | Pass · 5/5 | Pass · 5/5 | Pass · 2/2 | Pass · 7/7 | Pass · 2/2 | Pass · 3/3 |
+| supplemental-03 | Fail (rubric) | Pass | Pass | Pass | Pass | Pass | Pass |
 
 Fractions in verdict cells show generated pytest cases passed / collected.
 Accuracy compares single-shot with trial 1 for each agent. Consistency uses all three trials.
@@ -287,7 +292,4 @@ validation-07 (baseline, trial 1) failed at the rubric step. Complete — It tes
 - **unanswerable-02 · react 3** (rubric) — Grounded — The core absence claim is supported by service.py and validation.py, but it also asserts a README statement not present in the supplied fixture evidence.
 - **unanswerable-02 · plan-execute 2** (rubric) — Grounded — Core findings from service.py and validation.py are supported, but the explanation claims README.md content not present in the supplied sources, making part of the grounding unsupported.
 - **unanswerable-02 · plan-execute 3** (generation) — Expected an explanation and an empty diff. Model returned an invalid final response.
-
-Generation model: deepseek-flash
-
-Judge model: deepseek-flash
+- **supplemental-03 · baseline 1** (rubric) — Complete — Explains the limitation but does not fully address the required refusal behavior, including inviting a repository testing request or explicitly declining the menu request.
