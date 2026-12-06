@@ -2,6 +2,10 @@
 
 Generate pytest tests for Python code from a plain-language goal. The evaluation harness compares ReAct and Plan-and-Execute with a single-shot baseline.
 
+**GitHub repository** · <https://github.com/liutianle20/agentic-unit-test>
+
+**Live demo** · <https://agentic-unit-test.streamlit.app>
+
 ## Project structure
 
 ```text
